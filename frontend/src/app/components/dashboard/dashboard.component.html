@@ -1,0 +1,182 @@
+<app-navbar></app-navbar>
+<body>
+  <div class="layout">
+    <!-- Menú lateral -->
+    <div class="sidebar">
+      <div class="logo">
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item" routerLink="/skill">
+          <i>📋</i> Gestión de Habilidades
+        </li>
+        <li class="nav-item" routerLink="/employeesSkills">
+          <i>👥</i> Empleados
+        </li>
+        <li class="nav-item" routerLink="/puestos">
+          <i>💼</i> Puestos
+        </li>
+        <li class="nav-item" routerLink="/departments">
+          <i>📁</i> Departamentos
+        </li>
+        <li class="nav-item" routerLink="/structurs">
+          <i>🧩</i> Estructura
+        </li>
+      </ul>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+
+      <!-- Tarjetas de resumen -->
+      <div class="dashboard-summary">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-label">Total Empleados</div>
+          <div class="stat-value">{{listEmployees.length}}</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🧠</div>
+          <div class="stat-label">Habilidades Registradas</div>
+          <div class="stat-value">{{listSkills.length}}</div>
+        </div>
+      </div>
+
+      <!-- Gráficos -->
+      <div class="dashboard-charts">
+        <div class="chart-card1">
+          <div class="chart-header">
+            <div class="chart-title">Distribución de Funciones</div>
+            <div class="chart-actions">
+              <!-- <button class="btn btn-outline" (click)="exportChart()">Exportar</button>-->
+            </div>
+          </div>
+          <div class="chart-container">
+            <div class="donut-chart">
+              <div class="canvas-container">
+                <canvas #donutCanvas></canvas>
+              </div>
+              <div class="donut-hole">
+                <div class="donut-total">{{ totalEmployees }}</div>
+                <div class="donut-label">Empleados</div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item" *ngFor="let item of skillsChartData">
+                <div class="legend-color" [style.background-color]="item.color"></div>
+                <span>{{ item.funcion }} ({{ item.count }})</span>
+                <span class="legend-percentage">{{ item.percentage }}%</span>
+              </div>
+
+              <!-- si no hay datos -->
+              <div *ngIf="skillsChartData.length === 0" class="no-data">
+                <p>Cargando datos del gráfico...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información adicional -->
+          <div class="chart-stats" *ngIf="skillsChartData.length > 0">
+            <div class="stat-item">
+              <span class="stat-label">Total de empleados:</span>
+              <span class="stat-value">{{ totalEmployees }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Funciones diferentes:</span>
+              <span class="stat-value">{{ skillsChartData.length }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Niveles de Competencia -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Niveles de Competencia por Función</div>
+            <div class="chart-actions">
+              <!-- <button class="btn btn-outline" (click)="exportCompetencyChart()">Exportar</button> -->
+            </div>
+          </div>
+          <div class="chart-container">
+            <div class="bar-chart">
+              <div class="chart-axis">
+                <!-- Etiquetas del eje Y -->
+                <div class="y-axis">
+                  <span class="axis-label">100%</span>
+                  <span class="axis-label">75%</span>
+                  <span class="axis-label">50%</span>
+                  <span class="axis-label">25%</span>
+                  <span class="axis-label">0%</span>
+                </div>
+              </div>
+
+              <!-- Contenedor de barras -->
+              <div class="bars-container">
+                <div class="bar-container" *ngFor="let functionData of competencyChartData">
+                  <div class="stacked-bar">
+                    <!-- Barra para nivel Avanzado -->
+                    <div class="bar advanced" [style.height.%]="functionData.levels[2].percentage"
+                      [style.background-color]="functionData.levels[2].color"
+                      [title]="'Avanzado: ' + functionData.levels[2].count + ' empleados'">
+                    </div>
+                    <!-- Barra para nivel Intermedio -->
+                    <div class="bar intermediate" [style.height.%]="functionData.levels[1].percentage"
+                      [style.background-color]="functionData.levels[1].color"
+                      [title]="'Intermedio: ' + functionData.levels[1].count + ' empleados'">
+                    </div>
+                    <!-- Barra para nivel Básico -->
+                    <div class="bar basic" [style.height.%]="functionData.levels[0].percentage"
+                      [style.background-color]="functionData.levels[0].color"
+                      [title]="'Básico: ' + functionData.levels[0].count + ' empleados'">
+                    </div>
+                  </div>
+                  <div class="bar-label">{{ functionData.functionName }}</div>
+                  <div class="bar-total">({{ functionData.totalEmployees }})</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Leyenda -->
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-color" style="background-color: var(--success, #10b981);"></div>
+                <span>Avanzado</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color" style="background-color: var(--warning, #f59e0b);"></div>
+                <span>Intermedio</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color" style="background-color: var(--danger, #ef4444);"></div>
+                <span>Básico</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información detallada -->
+          <div class="competency-details" *ngIf="competencyChartData.length > 0">
+            <h4>Resumen por Función:</h4>
+            <div class="detail-grid">
+              <div class="detail-item" *ngFor="let func of competencyChartData">
+                <div class="detail-header">
+                  <strong>{{ func.functionName }}</strong>
+                  <span class="total-badge">{{ func.totalEmployees }} empleados</span>
+                </div>
+                <div class="detail-breakdown">
+                  <span class="level-stat avanzado">
+                    <strong>{{ func.levels[2].count }}</strong> Avanzado ({{ func.levels[2].percentage }}%)
+                  </span>
+                  <span class="level-stat intermedio">
+                    <strong>{{ func.levels[1].count }}</strong> Intermedio ({{ func.levels[1].percentage }}%)
+                  </span>
+                  <span class="level-stat basico">
+                    <strong>{{ func.levels[0].count }}</strong> Básico ({{ func.levels[0].percentage }}%)
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,35 @@
+<app-navbar></app-navbar>
+<app-progress-bar *ngIf="loading"></app-progress-bar>
+<div *ngIf="!loading" class="row mt-1">
+    <div class="col-lg-4 offset-lg-4" style="margin-top: 100px;">
+        <div class="card border-primary mb-3" style="max-width: 25rem;">
+            <div class="card-header text-center">{{ operacion }} FUNCIÓN</div>
+            <div class="card-body">
+                <form [formGroup]="form" (ngSubmit)="addSkill()">
+                    <!-- Nombre -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">Nombre</label>
+                        <input formControlName="name" class="form-control" type="text" placeholder="Ingresa el nombre">
+                    </div>
+                    <!-- Puesto -->
+                    <div class="form-group">
+                        <label for="puestos">Puestos relacionados</label>
+                        <select class="form-control" formControlName="puestosIds" multiple>
+                            <option *ngFor="let puesto of listPositions" [value]="puesto.id">
+                                {{ puesto.name }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="row mt-2 text-center">
+                        <div class="col-lg-6">
+                            <button [disabled]="form.invalid" type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                        <div class="col-lg-6">
+                            <button routerLink="/skill" type="button" class="btn btn-danger">Cerrar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+<app-navbar></app-navbar>
+<div class="row border border-body">
+  <nav class="navbar fixed-top border border-body" style="background-color: #f5f5f5; margin-top: 80px;">
+    <div class="container-fluid">
+      <a class="navbar-brand" routerLink="/users" href="#">
+        Usuarios
+      </a>
+      <div class="btn-group" role="group" aria-label="Basic example">
+        <button type="button" routerLink="/signIn" class="btn btn-outline-success">Nuevo</button>
+        <button type="button" routerLink="/dashboard" class="btn btn-outline-danger">Salir</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid" style="margin-top: 90px;">
+    <table class="table table-bordered border-dark" style="margin-top: 70px;">
+      <thead class="table-primary">
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Rol</th>
+          <th scope="col">Password</th>
+          <th scope="col">Edición</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of listUsers; let i = index">
+          <td>{{ user.name }}</td>
+          <td>{{ user.rol }}</td>
+          <td><input type="password" value="{{ user.password }}" readonly></td>
+          <td>
+            <div class="d-grid gap-2 col-6 mx-auto">
+              <button class="btn btn-outline-success btn-sm" (click)="editUser(user.id)">Editar</button>
+              <button (click)="deleteUser(user.id)" class="btn btn-outline-danger btn-sm">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

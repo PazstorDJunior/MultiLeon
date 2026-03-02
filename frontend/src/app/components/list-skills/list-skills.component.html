@@ -1,0 +1,27 @@
+<app-navbar></app-navbar>
+<app-progress-bar *ngIf="loading"></app-progress-bar>
+
+<div class="container" style="padding-top: 100px;">
+  <div class="row mb-4" *ngIf="groupedSkills.length > 0">
+    <div class="title">
+      <h4>Listado de Funciones</h4>
+      <button type="button" class="btn btn-primary" routerLink="/add">Agregar Función</button>
+    </div>
+    <div *ngFor="let dep of groupedSkills">
+      <h5 class="mt-4 text-primary">Departamento: {{ dep.departamento }}</h5>
+
+      <div *ngFor="let puesto of dep.puestos" class="ms-3">
+        <h6 class="text-secondary">Puesto: {{ puesto.puesto }}</h6>
+        <ul class="list-group">
+          <li *ngFor="let funcion of puesto.funciones"
+            class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ funcion.name }}</span>
+            <span>
+              <button routerLink="/edit/{{ funcion.id }}" type="button"
+                class="btn btn-outline-success btn-sm me-2">✏️</button>
+              <button type="button" class="btn btn-outline-danger btn-sm">🗑️</button>
+            </span>
+          </li>
+        </ul>
+        <h5 *ngIf="groupedSkills.length === 0 && !loading">No hay funciones para mostrar</h5>
+      </div>

@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-5">
+  <div class="col-lg-4 offset-lg-4" style="max-width: 25rem; margin-top: 90px;">
+    <div class="md-3">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header text-center">
+          <h5>Editar Usuario</h5>
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="mb-3">
+              <label for="name" class="form-label">Nombre</label>
+              <input type="text" class="form-control" name="name" [(ngModel)]="name" id="name">
+            </div>
+            <div class="mb-3">
+              <label for="rol" class="form-label">Rol</label>
+              <input type="text" class="form-control" name="rol" [(ngModel)]="rol" id="rol">
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Cambiar contraseña</label>
+              <div class="input-group">
+                <input type="{{ showPassword ? 'text' : 'password' }}" class="form-control" name="password"
+                  [(ngModel)]="password" id="password">
+                <button class="btn btn-outline-secondary" type="button" (click)="togglePasswordVisibility()">
+                  {{ showPassword ? 'Ocultar' : 'Mostrar' }}
+                </button>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 col-6 mx-auto">
+              <button type="submit" (click)="editUser()" class="btn btn-outline-dark">Editar
+              </button>
+              <button routerLink="/users" type="button" class="btn btn-secondary px-4">
+                <i class="bi bi-x-circle me-2"></i>Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+<app-progress-bar *ngIf="loading"></app-progress-bar>
+
+<div *ngIf="!loading" class="container mt-1">
+  <div class="col-lg-4 offset-lg-4" style="margin-top: 100px;">
+    <div class="mb-3" style="max-width: 25rem;">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+          <h5 class="mb-0">{{ operacion }} EMPLEADO</h5>
+        </div>
+        <div class="card-body p-4">
+          <form [formGroup]="form" (ngSubmit)="addEmployeeSkill()">
+            
+            <!-- Empleado -->
+            <div class="mb-3">
+              <label for="empleado" class="form-label fw-semibold">Empleado</label>
+              <select class="form-select" id="empleado" formControlName="empleadoId">
+                <option value="">Seleccione...</option>
+                <option *ngFor="let item of listEmployees" [value]="item.id">{{ item.name }}</option>
+              </select>
+            </div>
+
+            <!-- Funcion -->
+            <div class="mb-3">
+              <label for="funcion" class="form-label fw-semibold">Funcion</label>
+              <select class="form-select" id="funcion" formControlName="funcionId">
+                <option value="">Seleccione...</option>
+                <option *ngFor="let p of listSkills" [value]="p.id">{{ p.name }}</option>
+              </select>
+            </div>
+
+            <!-- Dominio -->
+            <div class="mb-3">
+              <label for="dominio" class="form-label fw-semibold">Dominio</label>
+              <input formControlName="dominio" class="form-control" type="text" placeholder="Ingresa el dominio">
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex justify-content-between mt-4">
+              <button [disabled]="form.invalid" type="submit" class="btn btn-success px-4">
+                <i class="bi bi-save me-2"></i>Guardar
+              </button>
+              <button routerLink="/employeesSkills" type="button" class="btn btn-secondary px-4">
+                <i class="bi bi-x-circle me-2"></i>Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

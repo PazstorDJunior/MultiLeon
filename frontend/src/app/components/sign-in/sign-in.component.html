@@ -1,0 +1,42 @@
+<div class="container py-5">
+  <div class="card shadow-lg rounded-4 border border-info bg-light-subtle mx-auto" style="max-width: 500px;">
+    <div class="card-body p-4">
+      <div class="text-center mb-4">
+        <img src="../../../assets/img/LOGO.jpg" alt="Logo" class="img-fluid mb-2" style="width: 80px;">
+        <h3 class="text-dark fw-semibold">Registrar Usuario</h3>
+      </div>
+
+      <div class="form-floating mb-3">
+        <input type="text" [(ngModel)]="name" class="form-control" placeholder="Ingrese usuario">
+        <label>Usuario</label>
+      </div>
+
+      <div class="form-floating mb-3">
+        <select [(ngModel)]="rol" class="form-select">
+          <option value="" disabled selected>Selecciona Rol</option>
+          <option value="Admin">Admin</option>
+          <option value="User">User</option>
+        </select>
+        <label>Rol</label>
+      </div>
+
+      <div class="form-floating mb-3">
+        <input type="password" [(ngModel)]="password" class="form-control" placeholder="Ingrese contraseña">
+        <label>Contraseña</label>
+      </div>
+
+      <div class="form-floating mb-4">
+        <input type="password" [(ngModel)]="confirmPassword" class="form-control" placeholder="Confirme contraseña">
+        <label>Confirmar contraseña</label>
+      </div>
+
+      <div class="d-grid mb-3">
+        <button type="button" (click)="addUser()" class="btn btn-info text-white fw-semibold">Aceptar</button>
+      </div>
+
+      <div class="text-center">
+        <a routerLink="/users" class="text-decoration-none">← Volver</a>
+      </div>
+    </div>
+  </div>
+</div>

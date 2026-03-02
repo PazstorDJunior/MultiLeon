@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const dominio_1 = require("../controllers/dominio");
+const router = (0, express_1.Router)();
+router.get('/', dominio_1.getDominios);
+router.get('/:id', dominio_1.getDominio);
+router.post('/', dominio_1.postDominio);
+router.put('/:id', dominio_1.updateDominio);
+router.delete('/id', dominio_1.deleteDominio);
+exports.default = router;

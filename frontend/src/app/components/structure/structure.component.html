@@ -1,0 +1,149 @@
+<app-navbar></app-navbar>
+<app-progress-bar *ngIf="loading"></app-progress-bar>
+
+<div *ngIf="!loading" class="container-fluid px-4 py-4" style="margin-top: 70px;">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                <div>
+                    <h2 class="mb-1 text-primary fw-bold">
+                        <i class="bi bi-briefcase me-2"></i>
+                        Estructura por Departamento
+                    </h2>
+                    <p class="text-muted mb-0">Administra los puestos de trabajo de tu departamento</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body text-center py-3">
+                    <h5 class="card-title text-primary mb-1">{{ listPuestos?.length || 0 }}</h5>
+                    <p class="card-text text-muted small mb-0">Total de Puestos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body text-center py-3">
+                    <h5 class="card-title text-primary mb-1">{{ getDepartamentosConPuestos() }}</h5>
+                    <p class="card-text text-muted small mb-0">Departamentos con Puestos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Puestos Agrupados por Departamento -->
+    <div class="row">
+        <div class="col-12">
+            <div *ngFor="let departamento of listDepartments" class="mb-4">
+                <ng-container *ngIf="getPuestosByDepartamento(departamento.id).length > 0">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-primary bg-opacity-10 border-bottom py-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 text-dark">
+                                    <i class="bi bi-building me-2 text-primary"></i>
+                                    {{ departamento.name }}
+                                </h5>
+                                <span class="badge bg-primary rounded-pill">
+                                    {{ getPuestosByDepartamento(departamento.id).length }} puesto(s)
+                                </span>
+                            </div>
+                        </div>
+
+                    <!-- Lista de Puestos del Departamento -->
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 px-4 py-3 text-muted fw-semibold">
+                                            <i class="bi bi-person-badge me-1"></i>
+                                            Puesto
+                                        </th>
+                                        <th class="border-0 px-4 py-3 text-muted fw-semibold">
+                                            <i class="bi bi-file-person me-1"></i>
+                                            Personal Requerido
+                                        </th>
+                                        <th class="border-0 px-4 py-3 text-muted fw-semibold">
+                                            <i class="bi bi-file-person-fill me-1"></i>
+                                            Personal Actual
+                                        </th>
+                                        <th class="border-0 px-4 py-3 text-muted fw-semibold text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let puesto of getPuestosByDepartamento(departamento.id); let i = index"
+                                        class="border-bottom border-light">
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                                    <i class="bi bi-briefcase text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-0 text-dark">{{ puesto.name }}</h6>
+                                                    <small class="text-muted">Puesto de trabajo</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                                    <i class="bi bi-puzzle text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-0 text-dark">{{ puesto.personal_requerido }}</h6>
+                                                    <small class="text-muted">Requerido</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                                    <i class="bi bi-puzzle-fill text-primary"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-0 text-dark">{{ puesto.personal_requerido }}</h6>
+                                                    <small class="text-muted">Real</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-center">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button routerLink="/editPuesto/{{ puesto.id }}"
+                                                    class="btn btn-outline-primary border-0 rounded-start-pill px-3"
+                                                    title="Editar puesto">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </button>
+                                                <button (click)="deletePuestos(puesto.id)" 
+                                                    class="btn btn-outline-danger border-0 rounded-end-pill px-3"
+                                                    title="Eliminar puesto">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="!loading && (!listPuestos || listPuestos.length === 0)" class="container-fluid px-4 py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="py-5">
+                <i class="bi bi-briefcase display-1 text-muted mb-3"></i>
+                <h4 class="text-muted mb-3">No hay puestos registrados</h4>
+                <p class="text-muted mb-4">Comienza agregando el primer puesto de trabajo</p>
+            </div>
+        </div>
+    </div>
+</div>

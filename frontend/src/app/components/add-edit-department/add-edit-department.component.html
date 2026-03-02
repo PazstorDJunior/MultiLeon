@@ -1,0 +1,27 @@
+<app-navbar></app-navbar>
+<app-progress-bar *ngIf="loading"></app-progress-bar>
+<div *ngIf="!loading" class="row mt-1">
+    <div class="col-lg-4 offset-lg-4" style="margin-top: 100px;">
+        <div class="card border-primary mb-3" style="max-width: 25rem;">    
+            <div class="card-header text-center">{{ operacion }} DEPARTAMENTO</div>
+            <div class="card-body">
+                <form [formGroup]="form" (ngSubmit)="addDepartment()">
+                    <div class="mb-3">  
+                        <input formControlName="name" type="text" class="form-control" placeholder="Ingrese el nombre">
+                    </div>
+                    <div class="row mt-2 text-center">
+                        <div class="col-lg-6">
+                            <button [disabled]="form.invalid" type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                       <div class="col-lg-6">
+                        <button routerLink="/departments" type="button" class="btn btn-danger">Cerrar</button>
+                       </div> 
+                    </div> 
+                </form> 
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

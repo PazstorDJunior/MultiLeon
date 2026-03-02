@@ -1,0 +1,116 @@
+<app-navbar></app-navbar>
+
+<!-- Contenido principal -->
+<div class="container-fluid" style="margin-top: 100px;">
+
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h3>Lista de Empleados <span class="badge bg-primary">{{listEmployees.length}}</span></h3>
+    </div>
+    <div>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Buscar por funcion (ej: rayar, cortar, etc.)" aria-label="Buscar" name="buscar"
+          [(ngModel)]="searchTerm" (input)="filterEmployee()">
+      </form>
+    </div>
+  </div>
+
+  <!-- Grid de Cards -->
+  <div class="row">
+    <div class="col-lg-4 col-md-6 col-sm-12 mb-4" *ngFor="let employee of listEmployees; let i = index">
+      <div class="card h-100 shadow-sm">
+
+        <!-- Header de la card -->
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h6 class="card-title mb-0"></h6>
+          <span [ngClass]="getStatusClass(employee.status)">{{employee.status}}</span>
+        </div>
+
+        <!-- Cuerpo de la card -->
+        <div class="card-body text-center">
+
+          <!-- Foto del empleado -->
+          <div class="mb-3">
+            <img [src]="'http://localhost:3001/api/empleados/foto/' + employee.id" class="rounded-circle mb-2"
+              width="80" height="80" style="object-fit: cover; border: 3px solid #dee2e6;" alt="" />
+          </div>
+
+          <h5 class="card-title text-primary mb-3">{{employee.name}}</h5>
+
+          <!-- Información básica -->
+          <div class="mb-3">
+            <p class="mb-1">
+              <i class="fas fa-briefcase text-muted me-2"></i>
+              <strong>Puesto:</strong> {{employee.puesto}}
+            </p>
+            <p class="mb-0">
+              <i class="fas fa-building text-muted me-2"></i>
+              <strong>Departamento:</strong> {{employee.departamento}}
+            </p>
+          </div>
+
+          <!-- Funciones -->
+          <div *ngIf="employee.funciones && employee.funciones.length > 0" class="mb-3">
+            <h6 class="text-muted mb-2">
+              <i class="fas fa-cogs me-1"></i>
+              Funciones Asignadas
+            </h6>
+            <!-- <div class="d-flex flex-wrap justify-content-center gap-1">
+              <span *ngFor="let funcion of employee.funciones"
+                class="badge bg-light text-dark border d-flex align-items-center">
+                {{funcion.name}}
+                <span *ngIf="funcion.dominio" class="badge bg-primary ms-1" style="font-size: 0.7em;">
+                  {{funcion.dominio}}
+                </span>
+              </span>
+            </div> -->
+
+            <div *ngFor="let funcion of employee.funciones" class="mb-2">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <small class="text-muted">{{funcion.name}}</small>
+                <small class="text-muted">{{funcion.dominio || 0}}%</small>
+              </div>
+              <div class="progress" role="progressbar" [attr.aria-label]="funcion.name + ' - ' + funcion.dominio"
+                [attr.aria-valuenow]="funcion.dominio || 0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" [ngClass]="getDominioClass(funcion.dominio)"
+                  [style.width.%]="funcion.dominio || 0">
+                  {{funcion.dominio || 0}}%
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="!employee.funciones || employee.funciones.length === 0" class="mb-3">
+            <small class="text-muted">
+              <i class="fas fa-info-circle me-1"></i>
+              Sin funciones asignadas
+            </small>
+          </div>
+        </div>
+
+        <div class="card-footer bg-light">
+          <div class="d-flex justify-content-center">
+            <div class="btn-group btn-group-sm">
+              <button routerLink="/editEmployee/{{ employee.id }}" class="btn btn-outline-primary"
+                title="Editar empleado">
+                <i class="fas fa-edit"></i> Editar
+              </button>
+              <button (click)="deleteEmployee(employee.id)" class="btn btn-outline-danger" title="Eliminar empleado">
+                <i class="fas fa-trash"></i> Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="listEmployees.length === 0" class="text-center py-5">
+    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+    <h4 class="text-muted">No hay empleados registrados</h4>
+    <button class="btn btn-primary mt-3" routerLink="/addEmployee">
+      <i class="fas fa-plus me-1"></i>
+      Agregar primer empleado
+    </button>
+  </div>
+</div>
